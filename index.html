@@ -5,6 +5,9 @@
 <meta name="description" content="Pilates Reformer και Semi-Personal στο Παλαιό Φάληρο: 1+1 Start, Starter πακέτα και προσφορές 3μηνου/6μηνου. Ισχύει έως 31/1.">
 <style>html,body{margin:0;background:#FBF7EE}</style>
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"7WfL6bYybjcpKT7VFhUgb4",debug:false});</script>
+<!-- Google Analytics 4 (HealthFit property "heathfittraining - GA4") -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4R20TCVB2T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-4R20TCVB2T");</script>
 </head><body>
 <div class="hf-xm">
 <style>
@@ -341,7 +344,7 @@ body .hf-call{display:none!important;}
     <a class="hf-xm-btn hf-xm-btn-line" href="https://maps.app.goo.gl/hEDQ5AWuhVKab8rN6" target="_blank" rel="noopener noreferrer">Χάρτης</a>
   </div>
 </div>
-<!-- ChatGPT Ads: lead_created on lead/contact CTA clicks (non-blocking) -->
+<!-- ChatGPT Ads: lead_created on lead/contact CTA clicks (non-blocking); GA4: generate_lead + click_<method> on the same clicks -->
 <script>
 (function () {
   var LEAD_CTA = 'a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"], a[href*="instagram.com"], a[href*="ig.me"], a[href*="m.me"], a[href*="messenger.com"], a[href*="wa.me"], a[href*="whatsapp"], a[href*="booking.healthfittraining.com"]';
@@ -353,6 +356,22 @@ body .hf-call{display:none!important;}
       if (typeof window.oaiq === "function") {
         window.oaiq("measure", "lead_created", { type: "customer_action" });
       }
+      // GA4: lead events per contact method (beacon so they survive navigation)
+      try {
+        var href = (a.getAttribute("href") || "").toLowerCase();
+        var method = null, specific = null;
+        if (href.indexOf("tel:") === 0) { method = "phone"; specific = "click_call"; }
+        else if (href.indexOf("m.me") !== -1 || href.indexOf("messenger.com") !== -1) { method = "messenger"; specific = "click_messenger"; }
+        else if (href.indexOf("wa.me") !== -1 || href.indexOf("whatsapp") !== -1) { method = "whatsapp"; specific = "click_whatsapp"; }
+        else if (href.indexOf("sms:") === 0) { method = "sms"; specific = "click_sms"; }
+        else if (href.indexOf("ig.me") !== -1 || href.indexOf("instagram.com") !== -1) { method = "instagram"; specific = "click_instagram"; }
+        else if (href.indexOf("mailto:") === 0) { method = "email"; specific = "click_email"; }
+        if (method && typeof window.gtag === "function") {
+          var params = { method: method, link_url: a.href, transport_type: "beacon" };
+          window.gtag("event", "generate_lead", params);
+          window.gtag("event", specific, params);
+        }
+      } catch (e2) {}
     } catch (err) {}
   }, true);
 })();
